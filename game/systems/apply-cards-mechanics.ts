@@ -8,9 +8,9 @@ import {
   Pick,
   Shield,
   Target,
-} from "../components";
+} from "../components/components";
 
-export const card_effects = (world: World) => {
+export const applyCardsMechanics = (world: World) => {
   const picked = query(world, [Pick, Cost]);
   const bot = query(world, [Hits, Target]).at(0) as number;
   const human = query(world, [Hits, Shield, Mana]).at(0) as number;

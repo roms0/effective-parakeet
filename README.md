@@ -1,15 +1,6 @@
-# cards
+###### simple ecs deck game test
 
-To install dependencies:
-
-```bash
-bun install
-```
-
-To run:
-
-```bash
-bun run index.ts
-```
-
-This project was created using `bun init` in bun v1.2.14. [Bun](https://bun.sh) is a fast all-in-one JavaScript runtime.
+1. a player take N cards from K size draft
+2. cards vary in 2 types: shield and attack
+3. the goal: destroy the bot with H hitpoints
+4. a turn sequence is reflected by the order systems are called in [index.ts](./index.ts)

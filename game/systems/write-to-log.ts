@@ -1,7 +1,7 @@
 import { hasComponent, query, type World } from "bitecs";
-import { Attack, Defence, Draft, Pick, Title, titles } from "../components";
+import { Attack, Defence, Pick } from "../components/components";
 
-export const track = (world: World, data: number[][]) => {
+export const writeToLog = (world: World, data: number[][]) => {
   let attacks = 0;
   let defences = 0;
   // for (const card of query(world, [Draft])) {

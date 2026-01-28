@@ -1,4 +1,4 @@
-function mulberry32(seed: number) {
+export function prng(seed: number) {
   return function () {
     let t = (seed += 0x6d2b79f5);
     t = Math.imul(t ^ (t >>> 15), t | 1);
@@ -6,5 +6,3 @@ function mulberry32(seed: number) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-
-export const prng = mulberry32(1);

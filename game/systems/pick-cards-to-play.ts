@@ -1,7 +1,14 @@
 import { addComponent, Or, query, type World } from "bitecs";
-import { Attack, Cost, Defence, Draft, Mana, Pick } from "../components";
+import {
+  Attack,
+  Cost,
+  Defence,
+  Draft,
+  Mana,
+  Pick,
+} from "../components/components";
 
-export const manage_draft = (world: World) => {
+export const pickCardsToPlay = (world: World) => {
   const drafted = query(world, [Draft, Cost, Or(Defence, Attack)]);
   const human = query(world, [Mana]);
 

@@ -1,9 +1,9 @@
 import { addComponent, query, removeComponent, type World } from "bitecs";
-import { Draft, Stack, Stash } from "../components";
-import { prng } from "../prng";
+import { Draft, Stack, Stash } from "../components/components";
 import { DRAFT_SIZE } from "../config";
+import type { GameWorld } from "../world/init-world";
 
-export const draft = (world: World) => {
+export const dealCardsFromDeck = (world: GameWorld) => {
   const restack = () => {
     const stash = query(world, [Stash]);
     for (let i = 0; i < stash.length; i++) {
@@ -13,7 +13,7 @@ export const draft = (world: World) => {
       Stack.position[eid] = i + 1;
     }
     for (let i = 0; i < stash.length; i++) {
-      const k = Math.ceil(prng() * stash.length - 1);
+      const k = Math.ceil(world.state.random() * stash.length - 1);
       const kpos = Stack.position[stash[k] as number];
       const ipos = Stack.position[stash[i] as number];
       Stack.position[stash[i] as number] = kpos as number;

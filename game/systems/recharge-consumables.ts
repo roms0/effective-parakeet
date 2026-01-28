@@ -5,9 +5,9 @@ import {
   removeComponent,
   type World,
 } from "bitecs";
-import { Draft, Mana, Pick, Shield, Stash } from "../components";
+import { Draft, Mana, Pick, Shield, Stash } from "../components/components";
 
-export const reload = (world: World) => {
+export const rechargeConsumables = (world: World) => {
   const human = query(world, [Shield, Mana]).at(0) as number;
   Shield.value[human] = 0;
   Mana.value[human] = Mana.pool[human] as number;

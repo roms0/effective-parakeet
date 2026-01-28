@@ -1,31 +1,33 @@
-import plot from "simple-ascii-chart";
+import { MAX_ROUNDS } from "./game/config";
+import { initWorld } from "./game/world/init-world";
+import {
+  applyCardsMechanics,
+  botAttacks,
+  checkWinCondition,
+  dealCardsFromDeck,
+  pickCardsToPlay,
+  rechargeConsumables,
+  writeToLog,
+} from "./game/systems";
+import { plotCardsChart } from "./game/plot-cards-chart/build-cards-log";
 
-const graph = plot(
-  [
-    [
-      [1, 1],
-      [2, 0],
-      [3, 0],
-      [4, 0],
-    ],
-    [
-      [5, 10],
-      [6, 5],
-      [7, 0],
-      [8, 2],
-    ],
-    [
-      [9, 1],
-      [10, 3],
-      [11, 5],
-      [12, 2],
-    ],
-  ],
-  {
-    width: 30,
-    fillArea: true,
-    color: ["ansiCyan", "ansiMagenta", "ansiWhite"],
-    legend: { position: "bottom", series: ["first", "second", "third"] },
+const main = () => {
+  const world = initWorld({ seed: 100 });
+  const log: number[][] = [];
+  let round = 0;
+  while (!world.state.winner && round < MAX_ROUNDS) {
+    rechargeConsumables(world);
+    dealCardsFromDeck(world);
+    pickCardsToPlay(world);
+    writeToLog(world, log);
+    applyCardsMechanics(world);
+    botAttacks(world);
+    checkWinCondition(world);
+    round += 1;
   }
-);
-console.log(graph);
+  const chart = plotCardsChart(log);
+  console.log(world.state.winner);
+  console.log(chart);
+};
+
+main();
